@@ -86,23 +86,25 @@
       box-shadow: none;
     }
 
-    .tab-btn {
-      transition: all 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
+    /* Schlichte Text-Navigation oben ohne Button-Look */
+    .nav-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       color: #94a3b8;
+      padding: 0.35rem 0.2rem;
+      font-weight: 500;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
     }
 
-    .tab-btn:hover {
-      color: #f8fafc;
-      border-color: rgba(0, 245, 255, 0.35);
+    .nav-link:hover {
+      color: #ffffff;
     }
 
-    .tab-btn.active {
-      background: rgba(0, 245, 255, 0.12);
+    .nav-link.active {
       color: #00f5ff;
-      border-color: rgba(0, 245, 255, 0.65);
-      box-shadow: 0 0 18px rgba(0, 245, 255, 0.2);
+      border-bottom-color: #00f5ff;
     }
 
     .dropzone {
@@ -193,7 +195,7 @@
           </span>
         </label>
 
-        <!-- Eingeklappte AGB-Box (öffnet sich erst beim Klick auf den Link) -->
+        <!-- Eingeklappte AGB-Box -->
         <div id="terms-text-box" class="hidden terms-scroll overflow-y-auto max-h-56 rounded-2xl bg-[#0b0c14] border border-white/10 p-4 sm:p-5 text-sm text-slate-300 space-y-3 leading-relaxed">
           <p class="font-semibold text-[#00f5ff]">Allgemeines (Unsere AGB)</p>
           <p>KIde ist ein Bild-, Text- und Video-KI-Erkennungsmodell, das eine ungefähre Einschätzung gibt und nicht für endgültige Entscheidungen genutzt werden sollte.</p>
@@ -229,11 +231,11 @@
     </div>
   </div>
 
-  <!-- Header (halbtransparent, jetzt inkl. Bild/Text/Video-Leiste & Über TechGroup) -->
+  <!-- Header (halbtransparent, schlichte Wörter ohne Button-Rahmen) -->
   <header class="w-full border-b border-white/10 backdrop-blur-md sticky top-0 z-30 bg-[#07070b]/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo links -->
-      <div class="flex items-center gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-4">
+      <!-- Logo links (klickbar -> zurück zur Startseite) -->
+      <button id="logo-home-btn" type="button" class="flex items-center gap-3 text-left bg-transparent border-0 p-0 cursor-pointer">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f5ff] to-[#b829ff] flex items-center justify-center shadow-[0_0_18px_rgba(0,245,255,0.45)]">
           <svg class="w-5 h-5 text-[#07070b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -241,57 +243,60 @@
         </div>
         <div>
           <span class="text-xl font-bold tracking-tight text-white">Kide</span>
-          <span class="text-xs font-mono uppercase tracking-widest ml-2 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#00f5ff]">by Techgroup</span>
+          <span class="text-xs font-mono uppercase tracking-widest ml-2 text-[#00f5ff]">by Techgroup</span>
         </div>
-      </div>
+      </button>
 
-      <!-- Navigation in der oberen Leiste (Bild / Text / Video) -->
-      <nav class="flex items-center gap-1.5 sm:gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center">
-        <button id="tab-image" class="tab-btn active rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-          </svg>
-          Bild
+      <!-- Navigation oben: nur die Wörter -->
+      <nav class="flex items-center gap-6 sm:gap-8 order-3 sm:order-2 w-full sm:w-auto justify-center text-sm sm:text-base">
+        <button id="tab-image" type="button" class="nav-link">Bild</button>
+        <button id="tab-text" type="button" class="nav-link">
+          Text <span class="text-xs font-mono font-normal opacity-70">(Meta Version)</span>
         </button>
-        <button id="tab-text" class="tab-btn rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-          </svg>
-          <span>Text <span class="text-[11px] font-mono font-normal opacity-75">(Meta Version)</span></span>
-        </button>
-        <button id="tab-video" class="tab-btn rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
-          </svg>
-          Video
-        </button>
+        <button id="tab-video" type="button" class="nav-link">Video</button>
       </nav>
 
-      <!-- Über TechGroup ganz rechts -->
-      <button id="open-about-btn" type="button" class="order-2 sm:order-3 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#b829ff]/50 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition">
+      <!-- Über TechGroup ganz rechts: nur die Wörter -->
+      <button id="open-about-btn" type="button" class="nav-link order-2 sm:order-3 text-sm sm:text-base">
         Über TechGroup
       </button>
     </div>
   </header>
 
   <!-- Main -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <!-- Hero -->
-    <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#00ff9d] mb-4">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col justify-center">
+
+    <!-- STARTSEITE (kommt immer zuerst, verschwindet beim Klick auf Bild/Text/Video) -->
+    <section id="home-view" class="text-center py-6 sm:py-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#00ff9d] mb-6">
         <span class="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
         Willkommen bei KIde von Techgroup Schweiz!
       </div>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4">
-        Kide — KI-Detektor: <span class="neon-text-gradient">Echt oder KI-generiert?</span>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6">
+        Kide — KI-Detektor:<br />
+        <span class="neon-text-gradient">Echt oder KI-generiert?</span>
       </h1>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
-        Lade ein <strong class="text-slate-200">Bild</strong>, einen <strong class="text-slate-200">Text</strong> oder ein <strong class="text-slate-200">Video</strong> hoch. Kide analysiert Metadaten, Rauschmuster, Sprachstruktur und Frame-Konsistenz direkt in deinem Browser.
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+        Wähle oben in der Leiste <strong class="text-slate-200">Bild</strong>, <strong class="text-slate-200">Text (Meta Version)</strong> oder <strong class="text-slate-200">Video</strong> aus. Kide analysiert Metadaten, Rauschmuster, Sprachstruktur und Frame-Konsistenz direkt in deinem Browser.
       </p>
-    </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[#00f5ff] font-semibold mb-1">Bild-Analyse</p>
+          <p class="text-xs sm:text-sm text-slate-400">Prüft Kamera-EXIF, KI-Signaturen, Rausch-Struktur und Farbsättigung.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[#00ff9d] font-semibold mb-1">Text-Analyse</p>
+          <p class="text-xs sm:text-sm text-slate-400">Erkennt Satz-Varianz (Burstiness), Wort-Diversität und typische KI-Floskeln.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[#b829ff] font-semibold mb-1">Video-Analyse</p>
+          <p class="text-xs sm:text-sm text-slate-400">Prüft Videolänge, Dateigröße, Auflösung und Bewegungs-Delta der Frames.</p>
+        </div>
+      </div>
+    </section>
 
-    <!-- Main Card -->
-    <div class="glass-card rounded-3xl p-5 sm:p-8 neon-border-active">
+    <!-- ANALYSE-BEREICH (erscheint erst, wenn man oben Bild / Text / Video wählt) -->
+    <section id="tool-view" class="hidden glass-card rounded-3xl p-5 sm:p-8 neon-border-active">
       <!-- Eigene Web-Meldung (statt Browser-Alert) -->
       <div id="web-alert" class="hidden mb-5 rounded-2xl bg-[#ff2a85]/12 border border-[#ff2a85]/50 px-4 py-3 text-sm text-[#ff8ab8] flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -408,7 +413,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -450,10 +455,8 @@
       document.body.style.overflow = '';
     }
 
-    // Beim Start immer anzeigen (eingeklappt)
     showTermsModal(false);
 
-    // Link klappt AGB-Text auf/zu (ohne die Checkbox zu verändern)
     toggleTermsLink.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -470,7 +473,6 @@
       hideTermsModal();
     });
 
-    // Im Footer können die AGBs jederzeit direkt geöffnet werden
     openTermsBtn.addEventListener('click', () => {
       termsCheckbox.checked = termsAccepted;
       termsAcceptBtn.disabled = !termsCheckbox.checked;
@@ -512,11 +514,15 @@
     webAlertClose.addEventListener('click', hideWebAlert);
 
     // State
-    let currentMode = 'image';
+    let currentMode = null;
     let selectedImageFile = null;
     let selectedVideoFile = null;
 
     // Elements
+    const homeView = document.getElementById('home-view');
+    const toolView = document.getElementById('tool-view');
+    const logoHomeBtn = document.getElementById('logo-home-btn');
+
     const tabImage = document.getElementById('tab-image');
     const tabText = document.getElementById('tab-text');
     const tabVideo = document.getElementById('tab-video');
@@ -533,10 +539,22 @@
     const canvas = document.getElementById('analysis-canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    // Tab Switching
+    // Zurück zur Startseite
+    function showHome() {
+      currentMode = null;
+      hideWebAlert();
+      [tabImage, tabText, tabVideo].forEach(t => t.classList.remove('active'));
+      toolView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+    }
+
+    // Tab Switching (blendet Startseite komplett aus)
     function switchMode(mode) {
       currentMode = mode;
       hideWebAlert();
+      homeView.classList.add('hidden');
+      toolView.classList.remove('hidden');
       [tabImage, tabText, tabVideo].forEach(t => t.classList.remove('active'));
       [panelImage, panelText, panelVideo].forEach(p => p.classList.add('hidden'));
 
@@ -553,6 +571,7 @@
       resultsSection.classList.add('hidden');
     }
 
+    logoHomeBtn.addEventListener('click', showHome);
     tabImage.addEventListener('click', () => switchMode('image'));
     tabText.addEventListener('click', () => switchMode('text'));
     tabVideo.addEventListener('click', () => switchMode('video'));

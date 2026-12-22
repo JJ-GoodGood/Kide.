@@ -166,7 +166,7 @@
 <body class="flex flex-col min-h-screen">
 
   <!-- Terms & Conditions Modal (AGB) -->
-  <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07070b]/90 backdrop-blur-xl hidden">
+  <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07070b]/90 backdrop-blur-xl">
     <div class="glass-card neon-border-active rounded-3xl max-w-xl w-full p-6 sm:p-8 flex flex-col max-h-[90vh]">
       <div class="flex items-center gap-3 mb-5">
         <div class="w-10 h-10 rounded-xl bg-[#00f5ff]/15 border border-[#00f5ff]/40 flex items-center justify-center text-[#00f5ff]">
@@ -206,9 +206,33 @@
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- About TechGroup Modal -->
+  <div id="about-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07070b]/85 backdrop-blur-xl hidden">
+    <div class="glass-card neon-border-active rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button id="close-about-btn" type="button" aria-label="Schließen" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+        ✕
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-[#b829ff]/15 border border-[#b829ff]/40 flex items-center justify-center text-[#b829ff]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-white">Über TechGroup</h2>
+      </div>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+        KIde ist ein Projekt von TechGroup. Wir kommen aus der Schweiz und wollen bestmögliche Webseiten für dich auf den Markt bringen! Wir haben unter anderem auch KnowitAll gemacht.
+      </p>
+      <button id="about-ok-btn" type="button" class="btn-neon w-full py-2.5 rounded-xl text-sm">
+        Schließen
+      </button>
+    </div>
+  </div>
+
+  <!-- Header (halbtransparent, jetzt inkl. Bild/Text/Video-Leiste & Über TechGroup) -->
   <header class="w-full border-b border-white/10 backdrop-blur-md sticky top-0 z-30 bg-[#07070b]/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo links -->
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f5ff] to-[#b829ff] flex items-center justify-center shadow-[0_0_18px_rgba(0,245,255,0.45)]">
           <svg class="w-5 h-5 text-[#07070b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -220,6 +244,33 @@
           <span class="text-xs font-mono uppercase tracking-widest ml-2 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#00f5ff]">by Techgroup</span>
         </div>
       </div>
+
+      <!-- Navigation in der oberen Leiste (Bild / Text / Video) -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center">
+        <button id="tab-image" class="tab-btn active rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+          </svg>
+          Bild
+        </button>
+        <button id="tab-text" class="tab-btn rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+          <span>Text <span class="text-[11px] font-mono font-normal opacity-75">(Meta Version)</span></span>
+        </button>
+        <button id="tab-video" class="tab-btn rounded-xl py-1.5 px-3 sm:px-4 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          Video
+        </button>
+      </nav>
+
+      <!-- Über TechGroup ganz rechts -->
+      <button id="open-about-btn" type="button" class="order-2 sm:order-3 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#b829ff]/50 text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition">
+        Über TechGroup
+      </button>
     </div>
   </header>
 
@@ -241,26 +292,15 @@
 
     <!-- Main Card -->
     <div class="glass-card rounded-3xl p-5 sm:p-8 neon-border-active">
-      <!-- Mode Tabs -->
-      <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-7">
-        <button id="tab-image" class="tab-btn active rounded-2xl py-3 px-4 font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+      <!-- Eigene Web-Meldung (statt Browser-Alert) -->
+      <div id="web-alert" class="hidden mb-5 rounded-2xl bg-[#ff2a85]/12 border border-[#ff2a85]/50 px-4 py-3 text-sm text-[#ff8ab8] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0 text-[#ff2a85]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
           </svg>
-          Bild
-        </button>
-        <button id="tab-text" class="tab-btn rounded-2xl py-3 px-4 font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-          </svg>
-          <span>Text <span class="text-xs font-mono font-normal opacity-75">(Meta Version)</span></span>
-        </button>
-        <button id="tab-video" class="tab-btn rounded-2xl py-3 px-4 font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
-          </svg>
-          Video
-        </button>
+          <span id="web-alert-text"></span>
+        </div>
+        <button type="button" id="web-alert-close" class="text-xs font-mono text-[#ff8ab8] hover:text-white transition px-1.5">✕</button>
       </div>
 
       <!-- Panel: Image -->
@@ -386,7 +426,8 @@
 
   <script>
     // --- Terms & Conditions (AGB) Gate ---
-    const TERMS_KEY = 'kide_terms_accepted_v1';
+    // Keine Speicherung: Muss bei jedem Laden der Seite neu bestätigt werden.
+    let termsAccepted = false;
     const termsModal = document.getElementById('terms-modal');
     const termsCheckbox = document.getElementById('terms-checkbox');
     const termsAcceptBtn = document.getElementById('terms-accept-btn');
@@ -409,9 +450,8 @@
       document.body.style.overflow = '';
     }
 
-    if (localStorage.getItem(TERMS_KEY) !== 'true') {
-      showTermsModal(false);
-    }
+    // Beim Start immer anzeigen (eingeklappt)
+    showTermsModal(false);
 
     // Link klappt AGB-Text auf/zu (ohne die Checkbox zu verändern)
     toggleTermsLink.addEventListener('click', (e) => {
@@ -426,16 +466,50 @@
 
     termsAcceptBtn.addEventListener('click', () => {
       if (!termsCheckbox.checked) return;
-      localStorage.setItem(TERMS_KEY, 'true');
+      termsAccepted = true;
       hideTermsModal();
     });
 
     // Im Footer können die AGBs jederzeit direkt geöffnet werden
     openTermsBtn.addEventListener('click', () => {
-      termsCheckbox.checked = localStorage.getItem(TERMS_KEY) === 'true';
+      termsCheckbox.checked = termsAccepted;
       termsAcceptBtn.disabled = !termsCheckbox.checked;
       showTermsModal(true);
     });
+
+    // --- About TechGroup Modal ---
+    const aboutModal = document.getElementById('about-modal');
+    const openAboutBtn = document.getElementById('open-about-btn');
+    const closeAboutBtn = document.getElementById('close-about-btn');
+    const aboutOkBtn = document.getElementById('about-ok-btn');
+
+    function openAbout() {
+      aboutModal.classList.remove('hidden');
+    }
+    function closeAbout() {
+      aboutModal.classList.add('hidden');
+    }
+
+    openAboutBtn.addEventListener('click', openAbout);
+    closeAboutBtn.addEventListener('click', closeAbout);
+    aboutOkBtn.addEventListener('click', closeAbout);
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) closeAbout();
+    });
+
+    // --- Eigene Web-Meldung (ersetzt alert) ---
+    const webAlert = document.getElementById('web-alert');
+    const webAlertText = document.getElementById('web-alert-text');
+    const webAlertClose = document.getElementById('web-alert-close');
+
+    function showWebAlert(message) {
+      webAlertText.textContent = message;
+      webAlert.classList.remove('hidden');
+    }
+    function hideWebAlert() {
+      webAlert.classList.add('hidden');
+    }
+    webAlertClose.addEventListener('click', hideWebAlert);
 
     // State
     let currentMode = 'image';
@@ -462,6 +536,7 @@
     // Tab Switching
     function switchMode(mode) {
       currentMode = mode;
+      hideWebAlert();
       [tabImage, tabText, tabVideo].forEach(t => t.classList.remove('active'));
       [panelImage, panelText, panelVideo].forEach(p => p.classList.add('hidden'));
 
@@ -507,6 +582,7 @@
 
     function handleImageFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
+      hideWebAlert();
       selectedImageFile = file;
       const url = URL.createObjectURL(file);
       imagePreview.src = url;
@@ -544,6 +620,7 @@
 
     function handleVideoFile(file) {
       if (!file || !file.type.startsWith('video/')) return;
+      hideWebAlert();
       selectedVideoFile = file;
       const url = URL.createObjectURL(file);
       videoPreview.src = url;
@@ -560,6 +637,7 @@
     const textClearBtn = document.getElementById('text-clear-btn');
 
     textInput.addEventListener('input', () => {
+      hideWebAlert();
       const val = textInput.value.trim();
       const words = val ? val.split(/\s+/).length : 0;
       textCounter.textContent = `${words} Wörter • ${textInput.value.length} Zeichen`;
@@ -569,6 +647,7 @@
       textInput.value = '';
       textCounter.textContent = '0 Wörter • 0 Zeichen';
       resultsSection.classList.add('hidden');
+      hideWebAlert();
     });
 
     // Helper: Delay
@@ -576,6 +655,7 @@
 
     // Analyze Button Handler
     analyzeBtn.addEventListener('click', async () => {
+      hideWebAlert();
       resultsSection.classList.add('hidden');
       analyzeBtn.disabled = true;
       statusBar.classList.remove('hidden');
@@ -584,7 +664,7 @@
         let result;
         if (currentMode === 'image') {
           if (!selectedImageFile) {
-            alert('Bitte lade zuerst ein Bild hoch.');
+            showWebAlert('Bitte lade zuerst ein Bild hoch, bevor du die Analyse startest.');
             return;
           }
           imageScanLine.classList.remove('hidden');
@@ -595,7 +675,7 @@
         } else if (currentMode === 'text') {
           const text = textInput.value.trim();
           if (text.length < 40) {
-            alert('Bitte gib mindestens 40 Zeichen Text ein, damit eine sinnvolle Analyse möglich ist.');
+            showWebAlert('Bitte gib mindestens 40 Zeichen Text ein, damit eine sinnvolle Analyse möglich ist.');
             return;
           }
           statusText.textContent = 'Analysiere Satzlängen-Varianz, Burstiness & KI-Phrasen...';
@@ -603,7 +683,7 @@
           result = analyzeText(text);
         } else {
           if (!selectedVideoFile) {
-            alert('Bitte lade zuerst ein Video hoch.');
+            showWebAlert('Bitte lade zuerst ein Video hoch, bevor du die Analyse startest.');
             return;
           }
           videoScanLine.classList.remove('hidden');
@@ -616,7 +696,7 @@
         renderResults(result);
       } catch (err) {
         console.error(err);
-        alert('Fehler bei der Analyse. Bitte versuche es mit einer anderen Datei.');
+        showWebAlert('Fehler bei der Analyse. Bitte versuche es mit einer anderen Datei.');
       } finally {
         statusBar.classList.add('hidden');
         analyzeBtn.disabled = false;
